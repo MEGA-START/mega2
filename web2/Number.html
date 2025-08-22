@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقعي الشخصي</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      background: #f4f6f9;
+      color: #333;
+    }
+  :root{
+    --size: 250px;          /* حجم المربع */
+    --orbit-radius: 180px;  /* نصف قطر المسار */
+    --ball-size: 80px;      /* قطر الكرة */
+    --speed: 6s;            /* طول دورة المدار */
+  }
+
+
+  .box{
+    width:var(--size);
+    height:var(--size);
+    background:#111;
+    border-radius:16px;
+    padding:12px;
+    position:relative;
+    overflow:hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    width: 100%;
+    height: 60%;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+    gap:8px;
+    width:100%;
+    height:100%;
+    
+  }
+
+  .grid img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+    transition: transform .6s ease;
+  }
+
+  .grid img.highlight{
+    transform: scale(1.08) translateY(-6px);
+    box-shadow: 0 10px 20px rgba(2,6,23,0.6);
+  }
+
+  .orbit {
+    position:absolute;
+    left:50%;
+    top:50%;
+    width: calc(var(--orbit-radius)*2 + var(--ball-size));
+    height: calc(var(--orbit-radius)*2 + var(--ball-size));
+    transform: translate(-50%,-50%);
+    pointer-events:none;
+  }
+
+  .orbiter{
+    position:absolute;
+    left:5%;
+    top:50%;
+    width:100%;
+    height:100%;
+    transform-origin:center;
+    animation: orbit-rotate linear infinite;
+    animation-duration: var(--speed);
+  }
+
+  .ball{
+    --d: var(--ball-size);
+    position:absolute;
+    left:5%;
+    top:50%;
+    width:var(--d);
+    height:var(--d);
+    margin-left: calc(var(--orbit-radius) + (var(--d)/2) * -1);
+    margin-top: calc(-1 * (var(--d)/2));
+    border-radius:50%;
+    background: radial-gradient(circle at 30% 25%, #fff6 0%, #ffffff10 8%, transparent 40%), linear-gradient(135deg,#ffb86b,#ff6b6b);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+    transform-origin:center;
+    animation: spin-self linear infinite;
+    animation-duration: 1.2s;
+  }
+
+  @keyframes orbit-rotate {
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+  }
+  @keyframes spin-self {
+    from{ transform: rotate(0deg) }
+    to{ transform: rotate(-360deg) }
+  }
+    
+    
+    header {
+      background: #222;
+      color: #fff;
+      padding: 25px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    header h1 {display: inline;}
+    nav {
+      float: left;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+      transition: 0.3s;
+      
+    }
+    nav a:hover {
+      color: #ff9800;
+    }
+    section {
+      padding: 80px 20px;
+      min-height: 100vh;
+    }
+    .home {
+      background: linear-gradient(to right, #2193b0, #6dd5ed);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .home h2 {font-size: 40px; margin-bottom: 20px;}
+    .home p {font-size: 18px; max-width: 600px; }
+    .about, .contact {
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 100%;
+      padding: 30px;
+      text-align: center;
+    }
+    .about, .contact p{
+        margin: 20px 0px;
+    }
+    .about p{
+      margin: 20px 0px;
+    }
+  h1{
+      margin:20px 0px;
+      font-size: 28px;
+      letter-spacing: 1px;
+      box-shadow: 0px 0px 5px green;
+      padding: 10px 5px;
+      border-radius:5px ;
+      color: #492;
+  }  
+    
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+    }
+    button {
+      background: #ff9800;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {background: #e68900;}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Medo fon</h1>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#about">عنّي</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+
+  <section id="home" class="home">
+    <h2>أهلاً بيك في موقعي</h2>
+  <h1>Medo phone </h1>
+    
+ <p>ده الموقع الشخصي بتاعي . ممكن اشارك فيه الشغل والمشاريع</p>   
+    
+    
+    <button onclick="alert('أهلاً بيك ليك خصم 25% اول اوردر👋')">اضغط هنا</button>
+
+  </section>
+
+  <section id="about" class="about">
+    <h2>عنّي</h2>
+    <p>أنا ميدو 😎 مطور ويب بحب أتعلم وأبني مواقع احترافية باستخدام HTML, CSS, JS.</p>
+    
+    
+ <p> وشغال موبيل هارد وير 😎  </p> 
+    
+    
+  <div class="box" id="box">
+    <div class="grid" id="imgGrid">
+      <img src="img.jpeg" alt="img1">
+      <img src="FGLOGO.jpg" alt="img2">
+      <img src="M20.jpeg" alt="img3">
+      <img src="FG.jpeg" alt="img4">
+      <img src="Sm1.jpg" alt="img6">
+      <img src="S23alt.jpeg" alt="img9">
+      <img src="T13.jpeg" alt="img10">
+      <img src="16pro-max.jpg" alt="img11">
+    </div>
+
+    <!-- المدار + الكرة -->
+    <div class="orbit">
+      <div class="orbiter" id="orbiter">
+        <div class="ball" id="ball"></div>
+      </div>
+    </div>
+  </div>
+
+
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>تواصل معايا</h2>
+
+
+<p>ممكن تبعتلي علي الاميل</p>
+<p>●○○</p>
+<p>mh62136400@gmail.com</p>
+<p>تواصل معي فون </p>
+<p>●●○</p>
+<p>tel : +201062136400</p>
+<p>لطلب الخدمات تواصل وتس اب</p>
+<p>●●●</p>
+<p>01062136400</p>
+
+  </section>
+
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة لميدو</p>
+  </footer>
+
+<script>
+/* تأثير تكبير الصورة الأقرب للكرة */
+const orbiter = document.getElementById('orbiter');
+const imgGrid = document.getElementById('imgGrid');
+const box = document.getElementById('box');
+
+function getAngle(){
+  const tr = getComputedStyle(orbiter).transform;
+  if(tr === 'none') return 0;
+  const v = tr.split('(')[1].split(')')[0].split(',');
+  const a = v[0], b = v[1];
+  const angle = Math.round(Math.atan2(b,a) * (180/Math.PI));
+  return (angle+360)%360;
+}
+
+function angleToPosition(angle){
+  const rect = box.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  const r = 180; // نفس قيمة orbit-radius
+  const rad = angle * Math.PI/180;
+  return {x: cx + r*Math.cos(rad), y: cy + r*Math.sin(rad)};
+}
+
+function highlightClosest(){
+  const angle = getAngle();
+  const pos = angleToPosition(angle-90);
+  let closest=null, min=Infinity;
+  imgGrid.querySelectorAll("img").forEach(img=>{
+    const r=img.getBoundingClientRect();
+    const ix=r.left+r.width/2, iy=r.top+r.height/2;
+    const d=Math.hypot(ix-pos.x,iy-pos.y);
+    if(d<min){min=d;closest=img;}
+  });
+  imgGrid.querySelectorAll("img").forEach(i=>i.classList.remove("highlight"));
+  if(closest && min<220) closest.classList.add("highlight");
+}
+
+function loop(){
+  highlightClosest();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+
+
+</body>
+</html>
